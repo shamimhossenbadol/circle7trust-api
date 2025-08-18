@@ -3,6 +3,7 @@ import authController from "../controllers/auth-controller";
 import validateSchema from "../middlewares/validate-schema";
 import authSchema from "../validations/auth-validation";
 import upload from "../config/multer-config";
+import { processSingleImage } from "../config/sharp-config";
 
 const authRouter = Router();
 authRouter.post(
@@ -12,7 +13,8 @@ authRouter.post(
 );
 authRouter.post(
   "/sign-up",
-  upload.single("profilePicture"),
+  upload.single("profileImage"),
+  processSingleImage(300, 300),
   validateSchema(authSchema.signUp),
   authController.signUp,
 );
