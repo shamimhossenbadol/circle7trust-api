@@ -4,6 +4,7 @@ import ApiError from "../utils/api-error";
 import { ZodError } from "zod";
 import handleZodError from "../utils/zod-errors";
 import multer from "multer";
+import { Prisma } from "@prisma/client";
 
 const globalErrorHandler: ErrorRequestHandler = (err, _req, res, next) => {
   let statusCode = err.statusCode || httpStatus.INTERNAL_SERVER_ERROR;
@@ -25,6 +26,11 @@ const globalErrorHandler: ErrorRequestHandler = (err, _req, res, next) => {
       errorMessage = "Missing field name in the request";
     } else {
       errorMessage = "Multer error occurred";
+    }
+  } else if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    if (err.code === "P2002") {
+      statusCode = httpStatus.CONFLICT;
+      errorMessage = "An account already exists with this " + err.meta?.target;
     }
   }
 

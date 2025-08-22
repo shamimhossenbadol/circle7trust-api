@@ -1,6 +1,5 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -14,24 +13,26 @@ enum Role {
 }
 
 model User {
-  id              String            @id @default(auto()) @map("_id") @db.ObjectId
-  name            String
-  email           String            @unique
-  password        String
-  number          String            @unique
-  role            Role              @default(USER)
-  profilePicture  String?
-  userNid         String
-  namineeName     String?
-  nomineeNid      String?
-  isActive        Boolean           @default(true)
-  isVerified      Boolean           @default(false)
-  firebaseToken   String?           @unique
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
-  Shares          Shares[]
-  BankTransaction BankTransaction[]
-  Sessions        Sessions[]
+  id               String            @id @default(auto()) @map("_id") @db.ObjectId
+  name             String
+  email            String            @unique
+  password         String
+  number           String            @unique
+  role             Role              @default(USER)
+  profilePicture   String?
+  userNid          String            @unique
+  namineeName      String?
+  nomineeNid       String?
+  isActive         Boolean           @default(true)
+  isVerified       Boolean           @default(false)
+  firebaseToken    String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  Shares           Shares[]
+  BankTransaction  BankTransaction[]
+  Sessions         Sessions[]
+  resetToken       String?
+  resetTokenExpiry DateTime?
 }
 
 enum TransactionStatus {
@@ -86,10 +87,16 @@ model Shares {
 }
 
 model Sessions {
-  sessionId String   @id @default(auto()) @map("_id") @db.ObjectId
-  userId    String   @db.ObjectId
-  token     String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  user      User     @relation(fields: [userId], references: [id])
+  sessionId String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String    @db.ObjectId
+  user      User      @relation(fields: [userId], references: [id])
+  token     String    @unique
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  expiresAt DateTime
+  device    String?
+  ip        String?
+  userAgent String?
+  revokedAt DateTime?
 }

@@ -18,4 +18,24 @@ authRouter.post(
   validateSchema(authSchema.signUp),
   authController.signUp,
 );
+authRouter.post(
+  "/forget-password",
+  validateSchema(authSchema.forgetPassword),
+  authController.forgetPassword,
+);
+authRouter.post(
+  "/reset-password",
+  validateSchema(authSchema.resetPassword),
+  authController.resetPassword,
+);
+authRouter.post(
+  "/refresh-token",
+  validateSchema(authSchema.refreshToken),
+  authController.refreshToken,
+);
+authRouter.post(
+  "/clear-session",
+  validateSchema(authSchema.clearSession),
+  authController.clearSession,
+);
 export default authRouter;

@@ -44,7 +44,49 @@ const validateSignIn = z.object({
     password: z
       .string("Password is required")
       .min(8, "Password must be at least 8 characters long"),
+    ip: z.string().optional(),
+    device: z.string().optional(),
+    userAgent: z.string().optional(),
   }),
 });
 
-export default { signUp: validateSignUp, signIn: validateSignIn };
+const validateForgetPassword = z.object({
+  body: z.strictObject({
+    email: z.email("Invalid email format"),
+  }),
+});
+const validateResetPassword = z.object({
+  body: z
+    .strictObject({
+      email: z.email("Invalid email format"),
+      newPassword: z
+        .string("New password is required")
+        .min(8, "New password must be at least 8 characters long"),
+      confirmNewPassword: z.string("Confirm new password is required"),
+      resetToken: z.string("Reset token is required"),
+    })
+    .refine((data) => data.newPassword === data.confirmNewPassword, {
+      message: "Passwords do not match",
+    }),
+});
+
+const validateRefreshToken = z.object({
+  body: z.strictObject({
+    refreshToken: z.string("Refresh token is required"),
+  }),
+});
+
+const validateClearSession = z.object({
+  body: z.strictObject({
+    refreshToken: z.string("Refresh token is required"),
+  }),
+});
+
+export default {
+  signUp: validateSignUp,
+  signIn: validateSignIn,
+  forgetPassword: validateForgetPassword,
+  resetPassword: validateResetPassword,
+  refreshToken: validateRefreshToken,
+  clearSession: validateClearSession,
+};

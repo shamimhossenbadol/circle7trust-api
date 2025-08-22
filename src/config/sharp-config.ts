@@ -22,7 +22,10 @@ const processImage = async (
     .resize(width, height, { fit: fitType as keyof sharp.FitEnum })
     .toFormat("jpeg")
     .jpeg({ quality: 80 })
-    .toFile(filePath);
+    .toFile(filePath)
+    .catch((error) => {
+      throw new Error(`Image processing failed: ${error.message}`);
+    });
   return { filePath, fileName };
 };
 
